@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Forever Story | A Promise of Eternity</title>
+    <meta name="description" content="To the love of my life. A story that lasts forever.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Cinzel for elegant headings, Great Vibes for romantic cursive, Montserrat for clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="heart-loader">
+            <i class="fa-solid fa-heart"></i>
+        </div>
+        <p class="loading-text">Preparing a special moment...</p>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Controls -->
+    <div class="floating-controls">
+        <button id="music-btn" class="control-btn glass-btn" aria-label="Play Music">
+            <i class="fa-solid fa-music"></i>
+        </button>
+        <button id="theme-btn" class="control-btn glass-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-bar"></div>
+    </div>
+
+    <!-- Particles/Hearts Container -->
+    <div id="particles-container"></div>
+
+    <!-- SECTION 1: Hero -->
+    <section id="hero" class="fullscreen-section">
+        <div class="hero-bg">
+            <div class="gradient-overlay"></div>
+        </div>
+        <div class="hero-content glass-panel reveal-up">
+            <p class="subtitle">Welcome to</p>
+            <h1 class="main-title">Our Forever Story</h1>
+            <h2 style="font-weight: bold; font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-primary); margin-bottom: 20px; text-shadow: 0 0 15px var(--color-primary-glow);">My Sweet Heart URWA</h2>
+            <div class="typing-container">
+                <span id="typing-text" class="typed-text"></span><span class="cursor">&nbsp;</span>
+            </div>
+            <button id="begin-journey-btn" class="primary-btn glow-effect mt-8">
+                <span>Begin Our Journey</span>
+                <i class="fa-solid fa-arrow-down"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Love Story Timeline -->
+    <section id="timeline" class="section-padding">
+        <div class="container">
+            <h2 class="section-title reveal-up">How It All Started</h2>
+            <div class="timeline-container">
+                <!-- Timeline items will be injected by JS or hardcoded here -->
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <h3>First Meeting</h3>
+                        <p class="date">The day my life changed</p>
+                        <p>I remember the exact moment our eyes met. The world seemed to stop, and in that instant, I knew there was something profoundly special about you.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <h3>First Conversation</h3>
+                        <p class="date">Hours felt like minutes</p>
+                        <p>We talked about everything and nothing. I couldn't get enough of your voice, your laugh, and the beautiful way your mind works.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <h3>First Smile</h3>
+                        <p class="date">A memory etched forever</p>
+                        <p>When you smiled at me, it was like the sun breaking through the clouds. It warmed my heart in a way I had never felt before.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Special Memories</h3>
+                        <p class="date">Countless beautiful moments</p>
+                        <p>From late-night drives to quiet moments just holding hands. Every second with you has been a treasure I hold dear.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <h3>The Journey Continues</h3>
+                        <p class="date">Building our foundation</p>
+                        <p>Through every high and low, we grew stronger together. You became my safe haven and my greatest adventure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Memory Gallery -->
+    <section id="gallery" class="section-padding dark-bg">
+        <div class="container">
+            <h2 class="section-title reveal-up">Our Beautiful Memories</h2>
+            <p class="section-subtitle reveal-up">A glimpse into our perfect moments</p>
+            <div class="masonry-gallery">
+                <!-- Polaroids -->
+                <div class="polaroid reveal-scale" onclick="openLightbox('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1000&auto=format&fit=crop')">
+                    <div class="polaroid-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=400&auto=format&fit=crop" alt="Memory 1" loading="lazy">
+                    </div>
+                    <p class="polaroid-caption">Perfect sunsets</p>
+                </div>
+                <div class="polaroid reveal-scale delay-1" onclick="openLightbox('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop')">
+                    <div class="polaroid-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400&auto=format&fit=crop" alt="Memory 2" loading="lazy">
+                    </div>
+                    <p class="polaroid-caption">Your sweet smile</p>
+                </div>
+                <div class="polaroid reveal-scale delay-2" onclick="openLightbox('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1000&auto=format&fit=crop')">
+                    <div class="polaroid-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=400&auto=format&fit=crop" alt="Memory 3" loading="lazy">
+                    </div>
+                    <p class="polaroid-caption">Holding hands forever</p>
+                </div>
+                <div class="polaroid reveal-scale" onclick="openLightbox('https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=1000&auto=format&fit=crop')">
+                    <div class="polaroid-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=400&auto=format&fit=crop" alt="Memory 4" loading="lazy">
+                    </div>
+                    <p class="polaroid-caption">Adventures together</p>
+                </div>
+                <div class="polaroid reveal-scale delay-1" onclick="openLightbox('https://images.unsplash.com/photo-1494774157365-9e04c6720e47?q=80&w=1000&auto=format&fit=crop')">
+                    <div class="polaroid-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?q=80&w=400&auto=format&fit=crop" alt="Memory 5" loading="lazy">
+                    </div>
+                    <p class="polaroid-caption">Cozy moments</p>
+                </div>
+                <div class="polaroid reveal-scale delay-2" onclick="openLightbox('https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=1000&auto=format&fit=crop')">
+                    <div class="polaroid-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=400&auto=format&fit=crop" alt="Memory 6" loading="lazy">
+                    </div>
+                    <p class="polaroid-caption">Pure joy</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox for Gallery -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- SECTION 4: Reasons Why I Love You -->
+    <section id="reasons" class="section-padding">
+        <div class="container">
+            <h2 class="section-title reveal-up">10 Reasons Why I Love You</h2>
+            <div class="reasons-carousel-container reveal-up">
+                <div class="reasons-grid" id="reasons-grid">
+                    <!-- Cards will be injected via JS -->
+                </div>
+            </div>
+            <div class="reasons-controls reveal-up">
+                <button class="icon-btn" id="prev-reason"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="icon-btn" id="next-reason"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 & 6: Love Counter & Meter -->
+    <section id="stats" class="section-padding dark-gradient-bg">
+        <div class="container">
+            <div class="stats-grid">
+                <!-- Love Counter -->
+                <div class="stat-box glass-card reveal-left">
+                    <h3>Time Since Our First Hello</h3>
+                    <div class="counter-display">
+                        <div class="time-box">
+                            <span id="days" class="number">0</span>
+                            <span class="label">Days</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="hours" class="number">0</span>
+                            <span class="label">Hours</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="minutes" class="number">0</span>
+                            <span class="label">Minutes</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="seconds" class="number">0</span>
+                            <span class="label">Seconds</span>
+                        </div>
+                    </div>
+                    <p class="small-text mt-4">And I've loved every single second.</p>
+                </div>
+
+                <!-- Love Meter -->
+                <div class="stat-box glass-card reveal-right text-center">
+                    <h3>Love Meter</h3>
+                    <div class="circular-progress">
+                        <div class="inner-circle"></div>
+                        <p class="percentage" id="love-percentage">0%</p>
+                    </div>
+                    <h4 class="mt-4 pulse-text">Infinity & Beyond</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: Secret Message -->
+    <section id="secret-message" class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title reveal-up">A Secret Just For You</h2>
+            <div class="secret-container reveal-scale">
+                <div class="locked-state" id="locked-state">
+                    <button class="heart-lock-btn glow-effect" id="unlock-btn">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                        <span>Click to Unlock My Heart</span>
+                    </button>
+                </div>
+                <div class="unlocked-state hidden" id="unlocked-state">
+                    <div class="love-letter glass-panel envelope-bg">
+                        <h3 class="cursive-font">My Dearest,</h3>
+                        <p>Before I met you, I didn't know what my soul was missing. You brought light into my world, color into my days, and a love so profound I can barely comprehend it.</p>
+                        <p>Every morning I wake up grateful that you exist. You are my Cutie Pai, my confidante, and my greatest inspiration. You make me want to be a better person just by being yourself.</p>
+                        <p>This website, these words... they are barely a fraction of what I feel for you. I promise to cherish you, to protect you, and to choose you every single day for the rest of my life.</p>
+                        <p class="signature cursive-font mt-8">Yours forever and always,</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: Future Dreams -->
+    <section id="dreams" class="section-padding dark-bg">
+        <div class="container">
+            <h2 class="section-title reveal-up">Our Future Dreams</h2>
+            <p class="section-subtitle reveal-up">Everything I look forward to with you</p>
+            <div class="dreams-grid">
+                <div class="dream-card glass-card reveal-up delay-1">
+                    <div class="dream-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <h3>Traveling the World</h3>
+                    <p>Exploring new cultures, tasting exotic foods, and getting lost in beautiful cities, hand in hand.</p>
+                </div>
+                <div class="dream-card glass-card reveal-up delay-2">
+                    <div class="dream-icon"><i class="fa-solid fa-house"></i></div>
+                    <h3>Building a Home</h3>
+                    <p>Creating a sanctuary filled with love, laughter, warmth, and the smell of our favorite meals.</p>
+                </div>
+                <div class="dream-card glass-card reveal-up delay-3">
+                    <div class="dream-icon"><i class="fa-solid fa-dog"></i></div>
+                    <h3>Growing our Family</h3>
+                    <p>Raising a beautiful family, adopting pets, and filling our home with infinite joy.</p>
+                </div>
+                <div class="dream-card glass-card reveal-up delay-4">
+                    <div class="dream-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3>Growing Old Together</h3>
+                    <p>Sitting on a porch decades from now, still holding hands, still madly in love.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: Proposal Section -->
+    <section id="proposal" class="fullscreen-section proposal-bg">
+        <!-- Canvas for fireworks -->
+        <canvas id="fireworks-canvas"></canvas>
+        
+        <div class="container text-center relative z-10">
+            <div class="big-heart-container reveal-scale">
+                <i class="fa-solid fa-heart beating-heart"></i>
+            </div>
+            <h1 class="proposal-question reveal-up mt-8">Will You Spend Forever With Me?</h1>
+            
+            <div class="proposal-buttons mt-12 reveal-up delay-2">
+                <button class="proposal-btn btn-yes glow-effect" id="btn-yes">
+                    YES ❤️
+                </button>
+                <button class="proposal-btn btn-absolute-yes glow-effect" id="btn-absolute-yes">
+                    ABSOLUTELY YES ❤️
+                </button>
+            </div>
+            
+            <div id="celebration-message" class="hidden mt-8">
+                <h2 class="cursive-font text-gold text-4xl">She said Yes! 💍</h2>
+                <p class="mt-4">My life is complete.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: Birthday Surprise -->
+    <section id="birthday-surprise" class="section-padding" style="background: var(--color-bg-alt);">
+        <div class="container text-center">
+            <h2 class="section-title reveal-up" style="margin-bottom: 40px;">One Last Thing...</h2>
+            <div class="birthday-reveal-container reveal-up delay-1">
+                <button id="birthday-btn" class="primary-btn glow-effect" style="font-size: 1.2rem; padding: 20px 40px; border-radius: 50px;">
+                    <i class="fa-solid fa-gift" style="font-size: 1.5rem;"></i>
+                    <span style="margin-left: 10px;">A Special Birthday Surprise</span>
+                </button>
+                
+                <div id="birthday-message" class="hidden transition-all">
+                    <div class="love-letter glass-panel" style="border: 2px solid var(--color-primary); box-shadow: 0 0 30px var(--color-primary-glow); padding: 50px 40px; max-width: 800px; margin: 0 auto; text-align: left;">
+                        <h3 class="cursive-font" style="font-size: 3rem; color: var(--color-primary); margin-bottom: 30px; text-align: center;">Happy Birthday To You Dear Urwa Faheem 🎂</h3>
+                        <p style="font-size: 1.2rem; line-height: 1.8;">Since you entered my life, Urwa😘 Faheem Khan, everything seems to have become more meaningful😍😍. You make me happy☺️, make me excited🫪, even make me argue😐 with you a little, and make me love😘😘 you even more. You drive me crazy at times, we argue😔 about things that don't matter, but every minute that we spend together is precious to me, because it is our time🥰❤️❤️.</p>
+                        <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 20px;">I love you deeply💋💋💋💋, and I promise that my feelings for you are sincere👩🏻❤️👨🏼. All I Want is that we keep believing in each other and continue building our beautiful future together🫂🫂.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: Final Section -->
+    <footer id="footer" class="section-padding text-center">
+        <div class="container">
+            <div class="footer-content reveal-up">
+                <h2 class="final-quote playfair-font">
+                    "No matter where life takes us,<br>
+                    my heart will always choose you."
+                </h2>
+                <p class="copyright mt-12">Made with eternal love by Faheem Khan❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
